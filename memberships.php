@@ -4,7 +4,7 @@ require_once 'includes/db.php';
 
 $message = "";
 
-// Membership prices
+
 $prices = array(
     "Standard Day" => array(
         1 => 20,
@@ -23,13 +23,13 @@ $prices = array(
     )
 );
 
-// Check if the form has been submitted
+
 if (isset($_POST["submit"])) {
 
     $membershipType = $_POST["membership_type"] ?? "";
     $duration = $_POST["duration_months"] ?? "";
 
-    // Check that the selected membership exists
+   
     if (is_string($membershipType) &&
         is_string($duration) &&
         isset($prices[$membershipType][$duration])) {
@@ -56,7 +56,10 @@ if (isset($_POST["submit"])) {
     }
 }
 
-$conn->close();
+
+$sql = "SELECT * FROM membership";
+
+$result = $conn->query($sql);
 
 ?>
 
@@ -129,6 +132,34 @@ $conn->close();
     </form>
 
     <p><?php echo $message; ?></p>
+    <h2>Available Membership Plans</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Membership ID</th>
+        <th>Membership Type</th>
+        <th>Duration (Months)</th>
+        <th>Price (€)</th>
+    </tr>
+
+    <?php while ($row = $result->fetch_assoc()) { ?>
+
+        <tr>
+            <td><?php echo $row["membership_id"]; ?></td>
+
+            <td><?php echo htmlspecialchars($row["membership_type"]); ?></td>
+
+            <td><?php echo $row["duration_months"]; ?></td>
+
+            <td><?php echo $row["price"]; ?></td>
+        </tr>
+
+    <?php } ?>
+
+</table>
+
+<?php $conn->close(); ?>
 
     <script>
 
