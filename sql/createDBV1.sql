@@ -13,3 +13,22 @@ CREATE TABLE IF NOT EXISTS staff (
   PRIMARY KEY (id),
   UNIQUE KEY uq_staff_username (username)
 ) ENGINE=InnoDB;git branch staff
+
+CREATE DATABASE IF NOT EXISTS gym_membership;
+
+USE gym_membership;
+
+CREATE TABLE IF NOT EXISTS members (
+    member_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    surname VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone_number VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS membership (
+    membership_id INT AUTO_INCREMENT PRIMARY KEY,
+    membership_type VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    duration_months INT NOT NULL
+);
