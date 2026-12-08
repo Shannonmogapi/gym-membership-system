@@ -1,7 +1,7 @@
 
-CREATE DATABASE IF NOT EXISTS gym_management;
+CREATE DATABASE IF NOT EXISTS gym_membership;
 
-USE gym_management;
+USE gym_membership;
 
 CREATE TABLE members (
     member_id INT AUTO_INCREMENT PRIMARY KEY,
