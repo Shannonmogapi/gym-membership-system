@@ -11,10 +11,8 @@ The system uses PHP and MySQL to store, retrieve and manage member information.
 ## Technologies Used
 
 - PHP
-- MySQL / MariaDB
+- MySQL 
 - HTML
-- XAMPP
-- HeidiSQL
 - GitHub
 
 ## Member Management Features
