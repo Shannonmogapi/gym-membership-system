@@ -12,4 +12,4 @@ CREATE TABLE IF NOT EXISTS staff (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_staff_username (username)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB;git branch staff
