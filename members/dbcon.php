@@ -3,7 +3,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$dbname = "gym_management";
+$dbname = "gym_membership";
 $port = 3307;
 
 $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
