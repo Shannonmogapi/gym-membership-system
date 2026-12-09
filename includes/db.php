@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/config.local.php';
+require_once __DIR__ . '/../../config.local.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
