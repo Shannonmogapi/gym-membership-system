@@ -33,5 +33,10 @@ $staffUsername = $_SESSION['staff_username'] ?? 'Staff';
         <div class="account">
             <span><?= h((string) $staffUsername) ?></span>
         </div>
+        <form method="POST" action="logout.php">
+    <input type="hidden" name="csrf_token"
+           value="<?php echo csrf_token(); ?>">
+    <button type="submit">Logout</button>
+</form>
     </header>
     <main class="container">
