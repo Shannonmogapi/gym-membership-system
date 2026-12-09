@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/helpers.php';
-require_once __DIR__ . '/includes/database.php';
+require_once __DIR__ . '/includes/db.php';
 
 if (isset($_SESSION['staff_id'])) {
     header('Location: dashboard.php');
@@ -25,16 +25,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $username = trim($usernameInput);
 
-            try {
-                $pdo = database_connection_or_error_page();
-                $statement = $pdo->prepare(
-                    'SELECT id, username, password_hash FROM staff WHERE username = :username AND is_active = 1 LIMIT 1'
-                );
-                $statement->execute(['username' => $username]);
-                $staff = $statement->fetch();
-            } catch (PDOException $exception) {
-                show_database_query_error($exception);
-            }
+            $sql = "SELECT id, username, password_hash
+        FROM staff
+        WHERE username = ? AND is_active = 1";
+
+  $stmt = $conn->prepare($sql);
+
+  $stmt->bind_param("s", $username);
+
+  $stmt->execute();
+
+  $result = $stmt->get_result();
+
+  $staff = $result->fetch_assoc();
+
+  $stmt->close();
 
             if ($staff && password_verify($password, $staff['password_hash'])) {
                 session_regenerate_id(true);
