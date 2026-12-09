@@ -7,13 +7,71 @@ require_login();
 
 require_once 'includes/db.php';
 
-// Retrieve registered members
+$message = "";
+
+if (isset($_POST["assign"])) {
+
+    $memberId = filter_var(
+        $_POST["member_id"] ?? "",
+        FILTER_VALIDATE_INT
+    );
+
+    $membershipId = filter_var(
+        $_POST["membership_id"] ?? "",
+        FILTER_VALIDATE_INT
+    );
+
+    $startDate = $_POST["start_date"] ?? "";
+
+    $date = is_string($startDate)
+        ? DateTime::createFromFormat("!Y-m-d", $startDate)
+        : false;
+
+    if (!has_valid_csrf_token($_POST["csrf_token"] ?? null) ||
+        !$memberId || $memberId <= 0 ||
+        !$membershipId || $membershipId <= 0 ||
+        !$date ||
+        $date->format("Y-m-d") != $startDate) {
+
+        $message = "Invalid membership details.";
+
+    } else {
+
+        $sql = "UPDATE members
+                SET membership_id = ?, start_date = ?
+                WHERE member_id = ?";
+
+        try {
+
+            $stmt = $conn->prepare($sql);
+
+            $stmt->bind_param(
+                "isi",
+                $membershipId,
+                $startDate,
+                $memberId
+            );
+
+            $stmt->execute();
+
+            if ($stmt->affected_rows > 0) {
+                $message = "Membership assigned successfully.";
+            } else {
+                $message = "No membership changes were made.";
+            }
+
+            $stmt->close();
+
+        } catch (mysqli_sql_exception $e) {
+
+            $message = "Unable to assign membership.";
+        }
+    }
+}
 
 $sql = "SELECT * FROM members";
 
 $members = $conn->query($sql);
-
-// Retrieve available membership plans
 
 $sql = "SELECT * FROM membership";
 
@@ -93,6 +151,7 @@ require 'includes/header.php';
            value="Assign Membership">
 
 </form>
+<p><?php echo htmlspecialchars($message); ?></p>
 
 <?php
 
