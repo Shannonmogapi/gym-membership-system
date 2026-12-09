@@ -23,6 +23,12 @@ $staffUsername = $_SESSION['staff_username'] ?? 'Staff';
             <a href="dashboard.php"<?= $activePage === 'dashboard' ? ' aria-current="page"' : '' ?>>Dashboard</a>
             <a href="members.php"<?= $activePage === 'members' ? ' aria-current="page"' : '' ?>>Members</a>
             <a href="memberships.php"<?= $activePage === 'memberships' ? ' aria-current="page"' : '' ?>>Memberships</a>
+            <a href="assign_membership.php"
+<?php if ($activePage == "assign_membership") {
+    echo 'aria-current="page"';
+} ?>>
+    Assign Membership
+</a>
         </nav>
         <div class="account">
             <span><?= h((string) $staffUsername) ?></span>
