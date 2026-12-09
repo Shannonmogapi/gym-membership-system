@@ -6,7 +6,16 @@ require_login();
 
 require_once 'includes/db.php';
 
-$sql = "SELECT * FROM members";
+date_default_timezone_set("Europe/Dublin");
+
+$today = new DateTime("today");
+
+$sql = "SELECT members.*,
+               membership.membership_type,
+               membership.duration_months
+        FROM members
+        LEFT JOIN membership
+        ON members.membership_id = membership.membership_id";
 
 $result = $conn->query($sql);
 
@@ -66,9 +75,50 @@ if (isset($_GET["message"]) && is_string($_GET["message"])) {
         <th>Surname</th>
         <th>Email</th>
         <th>Phone Number</th>
+        <th>Membership</th>
+<th>Start Date</th>
+<th>Expiry Date</th>
+<th>Status</th>
     </tr>
 
-    <?php while ($row = $result->fetch_assoc()) { ?>
+    <?php while ($row = $result->fetch_assoc()) {
+
+    $expiryDate = "-";
+    $status = "Unassigned";
+
+    if ($row["start_date"] != NULL &&
+        $row["membership_type"] != NULL) {
+
+        $startDate = new DateTime($row["start_date"]);
+
+        $expiry = new DateTime($row["start_date"]);
+
+        $duration = $row["duration_months"];
+
+        $expiry->modify("+" . $duration . " months");
+
+        
+        if ($expiry->format("d") != $startDate->format("d")) {
+            $expiry->modify("last day of previous month");
+        }
+
+        $expiryDate = $expiry->format("d/m/Y");
+
+        if ($today < $startDate) {
+
+            $status = "Scheduled";
+
+        } elseif ($today >= $expiry) {
+
+            $status = "Expired";
+
+        } else {
+
+            $status = "Active";
+        }
+    }
+
+?>
 
         <tr>
             <td><?php echo $row["member_id"]; ?></td>
@@ -80,6 +130,21 @@ if (isset($_GET["message"]) && is_string($_GET["message"])) {
             <td><?php echo htmlspecialchars($row["email"]); ?></td>
 
             <td><?php echo htmlspecialchars($row["phone_number"]); ?></td>
+            <td>
+    <?php echo htmlspecialchars(
+        $row["membership_type"] ?? "Unassigned"
+    ); ?>
+</td>
+
+<td>
+    <?php echo htmlspecialchars(
+        $row["start_date"] ?? "-"
+    ); ?>
+</td>
+
+<td><?php echo $expiryDate; ?></td>
+
+<td><?php echo $status; ?></td>
         </tr>
 
     <?php } ?>
