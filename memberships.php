@@ -1,9 +1,12 @@
 <?php
 
+require_once 'includes/auth.php';
+
+require_login();
+
 require_once 'includes/db.php';
 
 $message = "";
-
 
 $prices = array(
     "Standard Day" => array(
@@ -63,13 +66,14 @@ $result = $conn->query($sql);
 
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Gym Memberships</title>
-</head>
-<body>
+<?php
+
+$pageTitle = "Memberships";
+$activePage = "memberships";
+
+require 'includes/header.php';
+
+?>
 
     <h1>Add Membership Plan</h1>
 
@@ -187,5 +191,4 @@ $result = $conn->query($sql);
 
     </script>
 
-</body>
-</html>
+<?php require 'includes/footer.php'; ?>
